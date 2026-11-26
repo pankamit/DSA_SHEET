@@ -1,0 +1,24 @@
+## https://leetcode.com/problems/stone-removal-game/?envType=daily-question&envId=2026-11-26
+# TC : O(cnt)
+# SC : O(1)
+
+class Solution {
+    public boolean canAliceWin(int n) {
+        
+        int cnt = 0;
+        int freq = 10;
+
+        while(n >= freq){
+            n = n-freq;
+            cnt++;
+            freq--;
+
+        }
+
+        if(cnt%2 == 0){
+            return false;
+        }else{
+            return true;
+        }
+    }
+}

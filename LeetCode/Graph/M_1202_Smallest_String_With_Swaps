@@ -1,0 +1,74 @@
+## https://leetcode.com/problems/smallest-string-with-swaps/?envType=daily-question&envId=2026-12-02
+# TC : O(N+M+N*logN)
+# SC : O(N+M)
+
+class Solution {
+    public String smallestStringWithSwaps(String s, List<List<Integer>> plst) {
+        List<List<Integer>> graph = new ArrayList<>();
+        int n = s.length();
+
+        for(int ind=0;ind<n;ind++){
+            graph.add(new ArrayList<>());
+
+        }
+
+        for(int ind=0;ind<plst.size();ind++){
+            int u = plst.get(ind).get(0);
+            int v = plst.get(ind).get(1);
+
+            graph.get(u).add(v);
+            graph.get(v).add(u);
+        }
+
+        boolean[] visitArr = new boolean[n];
+
+        char[] chArr = s.toCharArray();
+
+        for(int ind=0;ind<n;ind++){
+            if(!visitArr[ind]){
+                visitArr[ind] = true;
+                List<Pair> tlst = new ArrayList<>();
+                tlst.add(new Pair(ind,s.charAt(ind)));
+                dfs(graph,ind,visitArr,tlst,s);
+
+                Collections.sort(tlst,(e1,e2) -> e1.ch-e2.ch);
+
+                List<Integer> posLst = tlst.stream().map(e -> e.pos).collect(Collectors.toList());
+                Collections.sort(posLst);
+
+                if(tlst.size() > 1){
+                    for(int i=0;i<posLst.size();i++){
+                        chArr[posLst.get(i)] = tlst.get(i).ch;
+                    }    
+                }
+
+
+            }
+        }
+
+        return new String(chArr);
+
+    }
+
+    void dfs(List<List<Integer>> graph,int u,boolean[] visitArr, List<Pair> tlst,String s){
+
+
+        for(int v : graph.get(u)){
+            if(!visitArr[v]){
+                visitArr[v] = true;
+                tlst.add(new Pair(v,s.charAt(v)));
+                dfs(graph,v,visitArr,tlst,s);
+            }
+        }
+    }
+
+    class Pair{
+        int pos;
+        char ch;
+
+        Pair(int pos,char ch){
+            this.pos = pos;
+            this.ch = ch;
+        }
+    }
+}

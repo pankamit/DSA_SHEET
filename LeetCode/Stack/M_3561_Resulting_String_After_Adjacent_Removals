@@ -1,0 +1,34 @@
+## https://leetcode.com/problems/resulting-string-after-adjacent-removals/?envType=daily-question&envId=2026-12-05
+# TC : O(N)
+# SC : O(N)
+
+class Solution {
+    public String resultingString(String s) {
+        int n = s.length();
+
+        if(n == 1){
+            return s;
+        }
+
+        
+        Stack<Character> stack = new Stack<>();
+        
+        for(int ind=0;ind<n;ind++){
+            char ch = s.charAt(ind);
+            if(!stack.isEmpty() && (Math.abs(stack.peek()-ch) == 1 || Math.abs(stack.peek()-ch) == 25)){
+                stack.pop();
+            }else{
+                stack.push(ch);
+            }
+        }
+
+        StringBuilder sb = new StringBuilder();
+        while(!stack.isEmpty()){
+            sb.append(stack.pop());
+        }
+
+        return sb.reverse().toString();
+
+
+    }
+}

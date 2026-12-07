@@ -1,0 +1,45 @@
+## https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/description/?envType=daily-question&envId=2026-12-07
+# TC : O(N)
+# SC : O(N)
+
+class Solution {
+    public int minimumBuckets(String s) {
+        int n = s.length();
+        int[] vArr = new int[n];
+
+        for(int ind=1;ind<n-1;ind++){
+            if(s.charAt(ind) == '.' && vArr[ind] == 0 && s.charAt(ind-1) == 'H' && s.charAt(ind+1) == 'H' && vArr[ind-1] == 0 && vArr[ind+1] == 0){
+                vArr[ind-1] = 2;
+                vArr[ind] = 1;
+                vArr[ind+1] = 2;
+            }
+        }
+
+        for(int ind=0;ind<n;ind++){
+            if(s.charAt(ind) == '.' && vArr[ind] == 0){
+                if((ind+1) < n && s.charAt(ind+1) == 'H' && vArr[ind+1] == 0){
+                    vArr[ind] = 1;
+                    vArr[ind+1] = 2;
+                }else if((ind-1) >= 0 && s.charAt(ind-1) == 'H' && vArr[ind-1] == 0){
+                    vArr[ind-1] = 2;
+                    vArr[ind] = 1;
+                }
+            }
+        }
+
+        int cnt = 0;
+        for(int ind=0;ind<n;ind++){
+            if(vArr[ind] == 1){
+                cnt++;
+            }
+        }
+
+        for(int ind=0;ind<n;ind++){
+            if(vArr[ind] == 0 && s.charAt(ind) == 'H'){
+                return -1;
+            }
+        }
+
+        return cnt;
+    }
+}

@@ -1,0 +1,36 @@
+## https://leetcode.com/problems/replace-elements-in-an-array/?envType=daily-question&envId=2026-12-10
+# TC : O(n+m)
+# SC : O(n)
+
+class Solution {
+    public int[] arrayChange(int[] arr, int[][] opArr) {
+        int n = arr.length;
+
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        for(int ind=0;ind<n;ind++){
+            hm.put(arr[ind],ind);
+        }
+
+        for(int ind=0;ind<opArr.length;ind++){
+            int a = opArr[ind][0];
+            int b = opArr[ind][1];
+
+            int index = hm.get(a);
+            hm.remove(a);
+            hm.put(b,index);
+
+
+        }
+
+        int[] res = new int[n];
+        for(Map.Entry<Integer,Integer> entry : hm.entrySet()){
+            int val = entry.getKey();
+            int index = entry.getValue();
+
+            res[index] = val;
+        }
+
+        return res;
+
+    }
+}

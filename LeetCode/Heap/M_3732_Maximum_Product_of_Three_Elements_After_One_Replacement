@@ -1,0 +1,27 @@
+## https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/?envType=daily-question&envId=2026-12-12
+# TC : O(N*logN)
+# SC : O(N)
+
+class Solution {
+    public long maxProduct(int[] arr) {
+        int n = arr.length;
+        if(n < 3){
+            return -1;
+        }
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+
+        for(int ele : arr){
+            pq.add(Math.abs(ele));
+        }
+
+        long res = 100000;
+        for(int ind=0;ind<2;ind++){
+            res = res * pq.remove();
+        }
+
+        return res;
+        
+        
+    }
+}

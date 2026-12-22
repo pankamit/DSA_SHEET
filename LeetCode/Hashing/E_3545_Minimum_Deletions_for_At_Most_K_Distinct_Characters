@@ -1,0 +1,29 @@
+## https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/description/?envType=daily-question&envId=2026-12-22
+# TC : O(N+dlogd)
+# SC : O(d)
+
+class Solution {
+    public int minDeletion(String s, int k) {
+        int n = s.length();
+
+        HashMap<Character,Integer> hm = new HashMap<>();
+
+        for(int ind=0;ind<n;ind++){
+            char ch = s.charAt(ind);
+            hm.put(ch,hm.getOrDefault(ch,0)+1);
+
+        }
+
+        List<Integer> lst = hm.entrySet().stream().sorted((e1,e2) -> e2.getValue() - e1.getValue()).map(e -> e.getValue()).collect(Collectors.toList());
+    
+        int cnt = 0;
+
+        for(int ind=k;ind<lst.size();ind++){
+            cnt += lst.get(ind);
+        }
+    
+        return cnt;
+        
+
+    }
+}

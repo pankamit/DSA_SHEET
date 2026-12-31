@@ -1,0 +1,13 @@
+## https://leetcode.com/problems/find-center-of-star-graph/?envType=daily-question&envId=2026-12-31
+# TC : O(1)
+# SC : O(1)
+
+class Solution {
+    public int findCenter(int[][] mat) {
+        if(mat[0][0] == mat[1][0] || mat[0][0] == mat[1][1]){
+            return mat[0][0];
+        }else{
+            return mat[0][1];
+        }
+    }
+}

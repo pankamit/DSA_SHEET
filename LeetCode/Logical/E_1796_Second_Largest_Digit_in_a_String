@@ -1,0 +1,33 @@
+## https://leetcode.com/problems/second-largest-digit-in-a-string/?envType=daily-question&envId=2027-01-02
+# TC : O(N)
+# SC : O(1)
+
+class Solution {
+    public int secondHighest(String s) {
+        int n = s.length();
+        int max = Integer.MIN_VALUE;
+        int smax = max;
+
+        for(int ind=0;ind<n;ind++){
+            char ch = s.charAt(ind);
+            if(ch >= 'a' && ch <= 'z'){
+                continue;
+            }
+            int d = (int)(ch-'0');
+
+            
+            if(d > max){
+                smax = max;
+                max = d;
+                
+            }else if(d != max && d > smax){
+                smax = d;
+            }
+
+           // System.out.println("d "+d+" max "+max+" smax "+smax);
+
+        }
+
+        return smax == Integer.MIN_VALUE ? -1 : smax;
+    }
+}
